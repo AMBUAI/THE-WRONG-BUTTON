@@ -1,0 +1,17 @@
+# Development / verification helpers (not needed at runtime)
+*.ps1
+audit*.js
+inline_lunar.js
+verify*.js
+test_logic.js
+local-dev-server.js
+package.json
+package-lock.json
+node_modules/
+
+# Original artwork kept only for regenerating icons
+icons/icon-source.png
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db

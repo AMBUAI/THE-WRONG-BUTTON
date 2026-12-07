@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>WRONG BUTTON</title>
+  <meta name="description" content="Six buttons. Thirty correct moves. One secret sequence. A retro Flash-style game of pure trial and error.">
+  <meta name="color-scheme" content="dark">
+
+  <meta name="theme-color" content="#18181b">
+
+  <!-- Basic social sharing metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WRONG BUTTON">
+  <meta property="og:description" content="Six buttons. Thirty correct moves. One secret sequence.">
+  <meta property="og:image" content="icons/icon-512.png">
+
+  <!-- Icons for browsers and installed apps -->
+  <link rel="icon" href="icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/icon-64.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <!-- Single source of truth for styling -->
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <!-- Mobile Portrait Mode Blocker -->
+  <div id="rotate-device-overlay">
+    <svg class="rotate-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="26" y="10" width="48" height="80" rx="8" stroke="#ff3b30" stroke-width="4.5" fill="#201010" />
+      <circle cx="50" cy="80" r="4" fill="#ff3b30" />
+      <line x1="38" y1="18" x2="62" y2="18" stroke="#ff3b30" stroke-width="3" stroke-linecap="round" />
+      <path d="M 12 50 A 38 38 0 0 1 50 12" stroke="#39ff14" stroke-width="4" stroke-linecap="round" fill="none" />
+      <polygon points="50,4 58,13 48,18" fill="#39ff14" />
+      <path d="M 88 50 A 38 38 0 0 1 50 88" stroke="#39ff14" stroke-width="4" stroke-linecap="round" fill="none" />
+      <polygon points="50,96 42,87 52,82" fill="#39ff14" />
+    </svg>
+    <div class="rotate-title">LANDSCAPE MODE ONLY</div>
+    <div class="rotate-desc">WRONG BUTTON requires landscape orientation. Please rotate your mobile phone sideways to play!</div>
+    <button id="switch-landscape-btn" class="rotate-action-btn">&#8635; Enter Landscape Mode</button>
+    <div class="rotate-credit">Developed by PRAKALP STUDIOS</div>
+  </div>
+
+  <!-- Master Game Viewport -->
+  <div id="game-wrapper">
+    <div id="flash-window">
+      
+      <!-- Classic Flash Player Window Bar -->
+      <div id="flash-titlebar">
+        <div class="flash-title-left">
+          <span class="flash-icon">&#9658;</span>
+          <span>Macromedia Flash Player - WRONG BUTTON</span>
+        </div>
+        <div class="flash-controls">
+          <button id="fullscreen-btn" class="flash-bar-btn" title="Toggle Fullscreen">FULLSCREEN</button>
+          <button id="mute-toggle-btn" class="flash-bar-btn" title="Toggle Sound">MUTE</button>
+        </div>
+      </div>
+
+      <!-- Instructions & Progress Header -->
+      <div id="instructions-panel">
+        <div class="instructions-text">
+          <div class="instructions-headline">OBJECTIVE: SECRET 30-STEP SEQUENCE</div>
+          <div class="instructions-body">
+            Six buttons. Thirty correct moves. One secret sequence. Find the correct order. One wrong move and you'll have to start all over again. Good luck. You're going to need it.
+          </div>
+        </div>
+        <div class="counter-box">
+          <span class="counter-label">STEP</span>
+          <div id="progress-counter">0/30</div>
+        </div>
+      </div>
+
+      <!-- Flash Canvas Stage -->
+      <div id="stage-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Completion Screen Overlay (30/30 Victory) -->
+        <div id="completion-overlay">
+          <!-- Stylized Cartoon Blood Splatters around borders -->
+          <svg class="blood-splatter blood-tl" viewBox="0 0 100 100">
+            <path d="M0 0 L90 0 C70 25 80 50 45 40 C30 65 20 40 10 75 C0 65 0 30 0 0 Z" fill="#990000" />
+            <circle cx="65" cy="55" r="4.5" fill="#990000" />
+            <circle cx="35" cy="78" r="3" fill="#990000" />
+            <circle cx="85" cy="30" r="3.5" fill="#990000" />
+          </svg>
+          <svg class="blood-splatter blood-tr" viewBox="0 0 100 100">
+            <path d="M0 0 L85 0 C65 20 75 45 40 35 C25 60 15 35 5 70 C0 60 0 25 0 0 Z" fill="#990000" />
+            <circle cx="60" cy="50" r="4" fill="#990000" />
+            <circle cx="30" cy="72" r="3" fill="#990000" />
+          </svg>
+          <svg class="blood-splatter blood-bl" viewBox="0 0 100 100">
+            <path d="M0 0 L90 0 C70 25 80 50 45 40 C30 65 20 40 10 75 C0 65 0 30 0 0 Z" fill="#990000" />
+            <circle cx="70" cy="50" r="4" fill="#990000" />
+          </svg>
+          <svg class="blood-splatter blood-br" viewBox="0 0 100 100">
+            <path d="M0 0 L90 0 C70 25 80 50 45 40 C30 65 20 40 10 75 C0 65 0 30 0 0 Z" fill="#990000" />
+            <circle cx="62" cy="52" r="4" fill="#990000" />
+          </svg>
+
+          <!-- Severed cartoon stick limbs in corners -->
+          <svg class="corner-limb limb-1" viewBox="0 0 50 50">
+            <line x1="8" y1="8" x2="32" y2="30" stroke="#ff3333" stroke-width="4.5" stroke-linecap="round" />
+            <line x1="32" y1="30" x2="44" y2="28" stroke="#ff3333" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="8" cy="8" r="3" fill="#bb0000" />
+          </svg>
+          <svg class="corner-limb limb-2" viewBox="0 0 50 50">
+            <circle cx="25" cy="25" r="14" stroke="#ff3333" stroke-width="4" fill="#150505" />
+            <line x1="18" y1="20" x2="23" y2="25" stroke="#ff3333" stroke-width="2.5" />
+            <line x1="23" y1="20" x2="18" y2="25" stroke="#ff3333" stroke-width="2.5" />
+            <line x1="27" y1="20" x2="32" y2="25" stroke="#ff3333" stroke-width="2.5" />
+            <line x1="32" y1="20" x2="27" y2="25" stroke="#ff3333" stroke-width="2.5" />
+          </svg>
+
+          <!-- Victory Text Content -->
+          <div class="victory-headline">YOU DID IT!</div>
+          <div class="victory-score">30 / 30</div>
+          <div class="victory-sub">ALL THE RIGHT BUTTONS TAPPED.</div>
+          <div class="victory-thanks">THANKS FOR PLAYING WRONG BUTTON</div>
+          <div class="victory-credit">Developed by PRAKALP STUDIOS</div>
+          <button id="play-again-btn" class="play-again-btn">PLAY AGAIN</button>
+        </div>
+      </div>
+
+      <!-- The Six Playable Illustrated Flash Buttons -->
+      <div id="buttons-dock">
+        
+        <!-- Button 1: JUMP -->
+        <button class="flash-btn" data-id="1" aria-label="Button 1">
+          <svg class="btn-icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="28" cy="18" r="7" stroke="#111" stroke-width="2.8" />
+            <line x1="28" y1="25" x2="26" y2="40" stroke="#111" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M 27 28 L 38 18 L 41 8" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="42" cy="7" r="3" fill="#111" />
+            <line x1="27" y1="28" x2="15" y2="35" stroke="#111" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M 26 40 L 40 40 L 38 52" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 26 40 L 16 52 L 12 59" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 18 61 C 28 63 38 63 46 61" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3" />
+          </svg>
+        </button>
+
+        <!-- Button 2: DAB -->
+        <button class="flash-btn" data-id="2" aria-label="Button 2">
+          <svg class="btn-icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="23" cy="22" r="7" stroke="#111" stroke-width="2.8" />
+            <line x1="26" y1="29" x2="28" y2="44" stroke="#111" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M 27 30 L 12 24 L 20 18" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="27" y1="30" x2="52" y2="10" stroke="#111" stroke-width="2.8" stroke-linecap="round" />
+            <line x1="28" y1="44" x2="16" y2="58" stroke="#111" stroke-width="2.8" stroke-linecap="round" />
+            <line x1="28" y1="44" x2="40" y2="58" stroke="#111" stroke-width="2.8" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <!-- Button 3: MOVE LEFT -->
+        <button class="flash-btn" data-id="3" aria-label="Button 3">
+          <svg class="btn-icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="18,32 30,20 30,27 48,27 48,37 30,37 30,44" fill="#d32f2f" stroke="#111" stroke-width="2.2" stroke-linejoin="round" />
+            <circle cx="45" cy="16" r="5" stroke="#111" stroke-width="2.2" />
+            <line x1="45" y1="21" x2="45" y2="35" stroke="#111" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="45" y1="26" x2="38" y2="32" stroke="#111" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="45" y1="35" x2="40" y2="48" stroke="#111" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="45" y1="35" x2="48" y2="48" stroke="#111" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <!-- Button 4: MOVE RIGHT -->
+        <button class="flash-btn" data-id="4" aria-label="Button 4">
+          <svg class="btn-icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="46,32 34,20 34,27 16,27 16,37 34,37 34,44" fill="#1976d2" stroke="#111" stroke-width="2.2" stroke-linejoin="round" />
+            <circle cx="19" cy="16" r="5" stroke="#111" stroke-width="2.2" />
+            <line x1="19" y1="21" x2="19" y2="35" stroke="#111" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="19" y1="26" x2="26" y2="32" stroke="#111" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="19" y1="35" x2="16" y2="48" stroke="#111" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="19" y1="35" x2="24" y2="48" stroke="#111" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <!-- Button 5: SALUTE -->
+        <button class="flash-btn" data-id="5" aria-label="Button 5">
+          <svg class="btn-icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="16" r="7" stroke="#111" stroke-width="2.8" />
+            <line x1="32" y1="23" x2="32" y2="42" stroke="#111" stroke-width="2.8" stroke-linecap="round" />
+            <line x1="32" y1="28" x2="24" y2="42" stroke="#111" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M 32 28 L 48 24 L 38 14" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="32" y1="42" x2="28" y2="58" stroke="#111" stroke-width="2.8" stroke-linecap="round" />
+            <line x1="32" y1="42" x2="36" y2="58" stroke="#111" stroke-width="2.8" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <!-- Button 6: SELF-DESTRUCT / BLAST -->
+        <button class="flash-btn" data-id="6" aria-label="Button 6">
+          <svg class="btn-icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,6 38,20 52,14 44,26 58,32 44,38 52,50 38,44 32,58 26,44 12,50 20,38 6,32 20,26 12,14 26,20" 
+                     fill="#ffcc00" stroke="#111" stroke-width="2.6" stroke-linejoin="round" />
+            <polygon points="32,15 36,24 45,21 39,28 47,32 39,36 44,43 36,40 32,49 28,40 20,43 25,36 17,32 25,28 19,21 28,24" 
+                     fill="#e62020" stroke="#111" stroke-width="1.6" stroke-linejoin="round" />
+            <circle cx="10" cy="10" r="2" fill="#111" />
+            <circle cx="54" cy="8" r="2.5" fill="#111" />
+            <circle cx="56" cy="56" r="2" fill="#111" />
+            <circle cx="8" cy="54" r="2" fill="#111" />
+          </svg>
+        </button>
+
+      </div>
+
+      <!-- Retro Flash Player Status Bar with Developer Tag -->
+      <div id="flash-statusbar">
+        <span class="status-left"><span class="status-dot"></span>READY</span>
+        <span class="status-credit">Developed by PRAKALP STUDIOS</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Primary script -->
+  <script src="game.js"></script>
+</body>
+</html>

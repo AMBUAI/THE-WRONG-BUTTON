@@ -1,0 +1,606 @@
+/* WRONG BUTTON — Retro Flash Aesthetic Style */
+:root {
+  --bg-color: #2b2b2b;
+  --flash-player-bg: #ece9d8;
+  --flash-frame-border: #7f7f7f;
+  --stage-bg: #f8f6ea;
+  --button-face: #e0ded0;
+  --button-bevel-light: #ffffff;
+  --button-bevel-dark: #808080;
+  --button-bevel-shadow: #404040;
+  --counter-bg: #111111;
+  --counter-text: #39ff14;
+  --danger-red: #c00000;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #121214;
+  font-family: 'Trebuchet MS', 'Impact', 'Arial Black', sans-serif;
+  color: #222;
+}
+
+/* Portrait Warning Overlay for Mobile */
+#rotate-device-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #121214;
+  color: #fff;
+  z-index: 99999;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.rotate-icon {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 24px;
+  animation: phoneRotate 2.2s infinite ease-in-out;
+}
+
+@keyframes phoneRotate {
+  0%, 15% { transform: rotate(0deg); }
+  50%, 65% { transform: rotate(90deg); }
+  90%, 100% { transform: rotate(0deg); }
+}
+
+.rotate-title {
+  font-size: 26px;
+  font-weight: 900;
+  color: #ff3b30;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.rotate-desc {
+  font-size: 16px;
+  max-width: 320px;
+  line-height: 1.5;
+  color: #ccc;
+  margin-bottom: 24px;
+}
+
+.rotate-action-btn {
+  background: #d32f2f;
+  color: #ffffff;
+  border: 3px solid;
+  border-color: #ff6666 #660000 #660000 #ff6666;
+  box-shadow: 2px 2px 0 #000;
+  font-family: 'Trebuchet MS', 'Impact', sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: 10px 20px;
+  cursor: pointer;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.rotate-action-btn:active {
+  border-color: #660000 #ff6666 #ff6666 #660000;
+  transform: translate(1px, 1px);
+}
+
+/* Show Rotate Overlay and Hide Game in Portrait Mode on Mobile */
+@media screen and (orientation: portrait), screen and (max-aspect-ratio: 1/1) and (max-width: 900px) {
+  #rotate-device-overlay {
+    display: flex !important;
+  }
+  #game-wrapper {
+    display: none !important;
+  }
+}
+
+@media screen and (orientation: landscape) and (min-aspect-ratio: 1/1) {
+  #rotate-device-overlay {
+    display: none !important;
+  }
+  #game-wrapper {
+    display: flex !important;
+  }
+}
+
+/* Master Container */
+#game-wrapper {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at 50% 50%, #2e2e36 0%, #101014 100%);
+  padding: 8px;
+  padding-left: max(8px, env(safe-area-inset-left));
+  padding-right: max(8px, env(safe-area-inset-right));
+  padding-top: max(8px, env(safe-area-inset-top));
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+
+/* Authentic Flash Player Window Container */
+#flash-window {
+  width: 100%;
+  max-width: 960px;
+  height: 100%;
+  max-height: 560px;
+  background-color: var(--flash-player-bg);
+  border: 3px solid #111;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8), inset 1px 1px 0 #fff, inset -1px -1px 0 #999;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Flash Title Bar */
+#flash-titlebar {
+  background: linear-gradient(90deg, #1b3a6b 0%, #2f69a6 100%);
+  color: #fff;
+  padding: 4px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #000;
+  flex-shrink: 0;
+}
+
+.flash-title-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flash-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  background: #ff1a24;
+  border-radius: 3px;
+  color: white;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  font-weight: 900;
+}
+
+.flash-controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.flash-bar-btn {
+  background: #d6d3ce;
+  border: 1px solid #ffffff;
+  border-right-color: #404040;
+  border-bottom-color: #404040;
+  color: #000;
+  font-size: 11px;
+  padding: 2px 7px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.flash-bar-btn:active {
+  border-color: #404040;
+  border-right-color: #ffffff;
+  border-bottom-color: #ffffff;
+  padding: 3px 6px 1px 8px;
+}
+
+/* Instructions Banner */
+#instructions-panel {
+  background-color: #fffde8;
+  border-bottom: 2px solid #b5b196;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.instructions-text {
+  flex: 1;
+}
+
+.instructions-headline {
+  font-weight: 900;
+  color: #b00;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.instructions-body {
+  font-family: Arial, sans-serif;
+  color: #444;
+}
+
+/* Progress Counter Display */
+.counter-box {
+  background: #000;
+  border: 2px inset #666;
+  padding: 3px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.counter-label {
+  font-size: 10px;
+  font-weight: 900;
+  color: #aaa;
+  letter-spacing: 1px;
+}
+
+#progress-counter {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 18px;
+  font-weight: 900;
+  color: #39ff14;
+  text-shadow: 0 0 4px rgba(57, 255, 20, 0.7);
+  letter-spacing: 2px;
+  min-width: 62px;
+  text-align: right;
+}
+
+/* Stage Area (Stickman World) */
+#stage-container {
+  flex: 1;
+  position: relative;
+  background-color: var(--stage-bg);
+  background-image: 
+    linear-gradient(#f0edd8 1px, transparent 1px),
+    linear-gradient(90deg, #f0edd8 1px, transparent 1px);
+  background-size: 24px 24px;
+  overflow: hidden;
+  border-top: 1px solid #ccc;
+  border-bottom: 2px solid #555;
+}
+
+#gameCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Bottom Buttons Bar */
+#buttons-dock {
+  background: #d8d4c6;
+  border-top: 2px solid #fff;
+  padding: 8px 12px 10px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Six Flash Buttons */
+.flash-btn {
+  background-color: var(--button-face);
+  border: 3px solid;
+  border-color: var(--button-bevel-light) var(--button-bevel-dark) var(--button-bevel-dark) var(--button-bevel-light);
+  box-shadow: 1px 1px 0px #000;
+  height: 64px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+  padding: 4px;
+  transition: transform 0.04s, background-color 0.05s;
+}
+
+.flash-btn:hover {
+  background-color: #eee9dc;
+}
+
+.flash-btn:active, .flash-btn.active-pressed {
+  border-color: var(--button-bevel-dark) var(--button-bevel-light) var(--button-bevel-light) var(--button-bevel-dark);
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.4);
+  transform: translate(1px, 1px);
+  background-color: #d2cebe;
+}
+
+.flash-btn.disabled {
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* Button Icon Styling */
+.btn-icon-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 48px;
+  max-height: 48px;
+  pointer-events: none;
+}
+
+/* Completion Screen Overlay */
+#completion-overlay {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0d0d0f;
+  background-image: 
+    radial-gradient(circle at 50% 50%, #201315 0%, #080608 100%);
+  z-index: 1000;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  padding: 24px;
+  overflow: hidden;
+}
+
+#completion-overlay.show {
+  display: flex;
+  animation: victoryFadeIn 0.4s ease-out;
+}
+
+@keyframes victoryFadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Cartoon Blood Splatter & Severed Limb Decor */
+.blood-splatter {
+  position: absolute;
+  pointer-events: none;
+}
+
+.blood-tl {
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 120px;
+}
+
+.blood-tr {
+  top: 0;
+  right: 0;
+  width: 110px;
+  height: 110px;
+  transform: scaleX(-1);
+}
+
+.blood-bl {
+  bottom: 0;
+  left: 0;
+  width: 130px;
+  height: 130px;
+  transform: scaleY(-1);
+}
+
+.blood-br {
+  bottom: 0;
+  right: 0;
+  width: 140px;
+  height: 140px;
+  transform: scale(-1);
+}
+
+.corner-limb {
+  position: absolute;
+  pointer-events: none;
+  width: 50px;
+  height: 50px;
+}
+
+.limb-1 {
+  bottom: 12px;
+  left: 20px;
+  transform: rotate(35deg);
+}
+
+.limb-2 {
+  top: 15px;
+  right: 30px;
+  transform: rotate(-120deg);
+}
+
+/* Completion Content */
+.victory-headline {
+  font-size: 42px;
+  font-weight: 900;
+  color: #ff2222;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-shadow: 4px 4px 0 #500, -2px -2px 0 #fff;
+  margin-bottom: 4px;
+}
+
+.victory-score {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 32px;
+  font-weight: 900;
+  color: #39ff14;
+  text-shadow: 0 0 10px rgba(57, 255, 20, 0.8);
+  margin-bottom: 10px;
+}
+
+.victory-sub {
+  font-size: 16px;
+  font-weight: 800;
+  color: #f0f0f0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.victory-thanks {
+  font-size: 13px;
+  color: #bbb;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.victory-credit {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffcc00;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  text-shadow: 0 0 8px rgba(255, 204, 0, 0.4);
+}
+
+.rotate-credit {
+  margin-top: 24px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #aaa;
+  text-transform: uppercase;
+}
+
+/* Flash Status Bar at Window Bottom */
+#flash-statusbar {
+  background: #d6d3ce;
+  border-top: 1px solid #7f7f7f;
+  padding: 3px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #333;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+.status-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+  color: #444;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background-color: #39ff14;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 4px #39ff14;
+}
+
+.status-credit {
+  font-weight: 800;
+  color: #222;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* PLAY AGAIN button */
+.play-again-btn {
+  background: #c00000;
+  color: #ffffff;
+  font-family: 'Impact', 'Trebuchet MS', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 10px 32px;
+  border: 4px solid;
+  border-color: #ff6666 #500000 #500000 #ff6666;
+  box-shadow: 2px 2px 0 #000;
+  cursor: pointer;
+  transition: all 0.08s;
+  outline: none;
+}
+
+.play-again-btn:hover {
+  background: #e00000;
+  transform: scale(1.04);
+}
+
+.play-again-btn:active {
+  border-color: #500000 #ff6666 #ff6666 #500000;
+  transform: scale(0.98);
+  background: #a00000;
+}
+
+/* Responsive Scaling for Smaller Landscape Displays */
+@media screen and (max-height: 440px) {
+  #instructions-panel {
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+  .instructions-headline {
+    font-size: 10.5px;
+  }
+  .flash-btn {
+    height: 48px;
+    padding: 2px;
+  }
+  .btn-icon-svg {
+    max-width: 36px;
+    max-height: 36px;
+  }
+  .victory-headline {
+    font-size: 30px;
+  }
+  .victory-score {
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+  .victory-sub {
+    font-size: 13px;
+  }
+  .victory-thanks {
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+  .victory-credit {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+  .play-again-btn {
+    font-size: 18px;
+    padding: 6px 24px;
+  }
+  #flash-statusbar {
+    padding: 2px 6px;
+    font-size: 9.5px;
+  }
+}

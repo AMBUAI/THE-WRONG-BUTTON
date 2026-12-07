@@ -1,0 +1,11 @@
+{
+  "name": "wrong-button",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WRONG BUTTON - a retro Flash-style browser game developed by PRAKALP STUDIOS",
+  "scripts": {
+    "dev": "node local-dev-server.js",
+    "start": "node local-dev-server.js",
+    "test": "node test_logic.js"
+  }
+}
